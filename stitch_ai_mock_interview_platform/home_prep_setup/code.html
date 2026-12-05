@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home &amp; Prep Setup — InterviewLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#780026',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9F1239',
+        'light-on-primary-container': '#FFADB6',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#004231',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C45',
+        'light-on-tertiary-container': '#88D2B5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#F9F9F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F3',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-variant': '#FDDADC',
+        'light-on-surface-variant': '#594143',
+        'light-outline': '#8C7072',
+        'light-outline-variant': '#E0BEC1',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F0F1F1',
+        'light-inverse-primary': '#FFB2BA',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFADB6',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#005C45',
+        'dark-on-tertiary-container': '#88D2B5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-surface-variant': '#594143',
+        'dark-on-surface-variant': '#E0BEC1',
+        'dark-outline': '#A8898C',
+        'dark-outline-variant': '#594143',
+        'dark-inverse-surface': '#E2E2E2',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#B32446',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/50 sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="HomeSetup.html" class="inline-flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">InterviewLab</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+          <a href="HomeSetup.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home &amp; Setup</span>
+          </a>
+          <a href="../question-generator/QuestionGenerator.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Question Bank</span>
+          </a>
+          <a href="../ai-interview/AIInterview.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">AI Interview</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md inline-flex items-center justify-center">ER</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Rostova</span>
+          </div>
+          <a href="../auth-login/SignUpLogin.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Sign out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Hero Brief -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant/40">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Calibrate your pitch for the exact role.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            InterviewLab pairs your resume with any job description to generate calibrated practice questions or run a live, voice-led AI interview with real-time transcript feedback.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md">2 of 2 Inputs Ready</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Step 1: Resume & Job Description Upload -->
+      <section aria-labelledby="upload-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 id="upload-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Add your resume and job description</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">PDF, DOCX, or plain text</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Resume Upload Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-lg shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                </span>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Your Resume</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Used to ground follow-up questions in your past launches.</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Uploaded</span>
+              </span>
+            </header>
+
+            <div class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low/60 p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">picture_as_pdf</span>
+                <div class="min-w-0">
+                  <p id="resume-filename" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">Elena_Rostova_Staff_PM.pdf</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">412 KB · Parsed 6 competencies</p>
+                </div>
+              </div>
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-md">Replace</span>
+                <input type="file" accept=".pdf,.doc,.docx,.txt" class="sr-only" onchange="handleResumeChange(this)">
+              </label>
+            </div>
+          </article>
+
+          <!-- Job Description Input Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-lg shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-secondary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+                </span>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Job Description</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Paste the role brief or upload a JD file.</p>
+                </div>
+              </div>
+              <label class="cursor-pointer inline-flex items-center gap-1 px-3 py-1 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">attach_file</span>
+                <span data-design-text-token="label-md">Upload JD</span>
+                <input type="file" accept=".pdf,.txt,.docx" class="sr-only">
+              </label>
+            </header>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="sr-only">Job description text</span>
+              <textarea rows="3" class="w-full rounded-md bg-light-surface-container-low/50 border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">Staff Product Manager, Core Payments — Stripe. Lead global payment routing, reliability SLAs (99.999%), and cross-functional API strategy across merchant checkout flows.</textarea>
+            </label>
+          </article>
+        </div>
+      </section>
+
+      <!-- Step 2: Two Mode Options -->
+      <section aria-labelledby="mode-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 id="mode-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Choose how you want to practice</h2>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Both modes use your uploaded resume &amp; JD</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Option 1: AI Interview -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-xl shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="w-11 h-11 rounded-full bg-light-surface-variant text-light-primary inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Voice + Live Transcript</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Voice Interview</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Step into a realistic spoken interview. Our AI interviewer asks dynamic follow-ups based on your answers and captures a live transcript.
+              </p>
+            </header>
+            <footer class="pt-gutter-sm">
+              <a href="../ai-interview/AIInterview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+                <span data-design-text-token="label-lg">Start AI Interview</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Option 2: Generate Questions -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-xl shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-secondary inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5 · 10 · 15 · 20 Questions</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Generate Questions</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Pick your question count (5, 10, 15, or 20) and difficulty level to generate tailored prompts with structured answer frameworks.
+              </p>
+            </header>
+            <footer class="pt-gutter-sm">
+              <a href="../question-generator/QuestionGenerator.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Open Question Generator</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function handleResumeChange(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('resume-filename').textContent = input.files[0].name;
+      }
+    }
+  </script>
+
+
+</body></html>

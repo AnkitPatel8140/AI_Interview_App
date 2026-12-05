@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Interview — InterviewLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#780026',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9F1239',
+        'light-on-primary-container': '#FFADB6',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#004231',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C45',
+        'light-on-tertiary-container': '#88D2B5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#F9F9F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F3',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-variant': '#FDDADC',
+        'light-on-surface-variant': '#594143',
+        'light-outline': '#8C7072',
+        'light-outline-variant': '#E0BEC1',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F0F1F1',
+        'light-inverse-primary': '#FFB2BA',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFADB6',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#005C45',
+        'dark-on-tertiary-container': '#88D2B5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-surface-variant': '#594143',
+        'dark-on-surface-variant': '#E0BEC1',
+        'dark-outline': '#A8898C',
+        'dark-outline-variant': '#594143',
+        'dark-inverse-surface': '#E2E2E2',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#B32446',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/50 sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../home-setup/HomeSetup.html" class="inline-flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">InterviewLab</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+          <a href="../home-setup/HomeSetup.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Home &amp; Setup</span>
+          </a>
+          <a href="../question-generator/QuestionGenerator.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Question Bank</span>
+          </a>
+          <a href="AIInterview.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">AI Interview</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md inline-flex items-center justify-center">ER</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Rostova</span>
+          </div>
+          <a href="../auth-login/SignUpLogin.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Sign out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Session Status Bar -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-md" id="session-status-label">Live Voice Session</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" id="question-progress">Question 2 of 8</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Staff Product Manager — Stripe Core Payments</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-md" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 font-mono text-mono-md text-light-on-surface tabular-nums">04:28</span>
+          <a href="../home-setup/HomeSetup.html" data-component-id="button-outline" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call_end</span>
+            <span data-design-text-token="label-lg">End Interview</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Two-Column Voice Interview Studio -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Left Stage: AI Interviewer Bot & Voice Controls -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-xl shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col justify-between gap-gutter-xl">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">smart_toy</span>
+              </span>
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Alex · AI Interviewer</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" id="bot-state-text">Listening to your response…</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">System Design</span>
+          </div>
+
+          <!-- Voice Waveform & Current Prompt -->
+          <div class="flex flex-col items-center text-center gap-gutter-lg py-gutter-lg px-gutter-md rounded-lg bg-light-surface-container-low/60 border border-light-outline-variant/40">
+            <div class="flex items-center justify-center gap-1.5 h-12" aria-hidden="true">
+              <span class="w-1.5 h-4 rounded-full bg-light-primary/40"></span>
+              <span class="w-1.5 h-8 rounded-full bg-light-primary/70"></span>
+              <span class="w-1.5 h-11 rounded-full bg-light-primary"></span>
+              <span class="w-1.5 h-7 rounded-full bg-light-primary/80"></span>
+              <span class="w-1.5 h-10 rounded-full bg-light-primary"></span>
+              <span class="w-1.5 h-6 rounded-full bg-light-primary/60"></span>
+              <span class="w-1.5 h-9 rounded-full bg-light-primary/90"></span>
+              <span class="w-1.5 h-5 rounded-full bg-light-primary/50"></span>
+            </div>
+
+            <p id="current-prompt" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance max-w-xl">
+              “You led a high-volume ledger migration in your last role. How would you prevent double-charges during a regional acquirer failover at Stripe’s scale?”
+            </p>
+          </div>
+
+          <!-- Voice Action Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/40">
+            <div class="flex items-center gap-gutter-sm">
+              <button id="mic-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mute microphone" onclick="toggleMic()" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-tertiary text-light-on-tertiary transition-colors duration-state-change">
+                <span id="mic-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+              </button>
+              <span id="mic-label" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Mic active</span>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="nextInterviewQuestion()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Submit Answer &amp; Next Question</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Right Panel: Live Transcript -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-lg shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant/40">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Live Transcript</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Auto-saving</span>
+          </header>
+
+          <div id="transcript-feed" class="flex flex-col gap-gutter-md flex-1">
+            <div class="flex flex-col gap-1 p-gutter-md rounded-md bg-light-surface-container-low">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Alex · AI Interviewer</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:12</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                Hi Elena, thanks for joining. Let’s start with your experience scaling payment reliability—what was the trickiest trade-off in your Q3 ledger migration?
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-1 p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant/60">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Elena Rostova (You)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">01:45</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                We had to decide between pausing merchant payouts for a 4-hour cutover or running dual-write shadow traffic for three weeks. We chose dual-write with automated parity checks.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-1 p-gutter-md rounded-md bg-light-surface-container-low">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Alex · AI Interviewer</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">03:54</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                Good call. Building on that: how would you prevent double-charges during a regional acquirer failover at Stripe’s scale?
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let micActive = true;
+    let qIndex = 2;
+    const prompts = [
+      '“You led a high-volume ledger migration in your last role. How would you prevent double-charges during a regional acquirer failover at Stripe’s scale?”',
+      '“If authorization rates in LATAM drop 1.8% overnight with no code deploy, walk me through your first 30 minutes of triage.”',
+      '“Tell me about a time an enterprise merchant pushed back on an API deprecation deadline. How did you resolve it without delaying platform retirement?”'
+    ];
+
+    function toggleMic() {
+      micActive = !micActive;
+      const btn = document.getElementById('mic-btn');
+      const icon = document.getElementById('mic-icon');
+      const label = document.getElementById('mic-label');
+      const botState = document.getElementById('bot-state-text');
+      if (micActive) {
+        btn.className = 'inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-tertiary text-light-on-tertiary transition-colors duration-state-change';
+        icon.textContent = 'mic';
+        label.textContent = 'Mic active';
+        botState.textContent = 'Listening to your response…';
+      } else {
+        btn.className = 'inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change';
+        icon.textContent = 'mic_off';
+        label.textContent = 'Mic muted';
+        botState.textContent = 'Microphone muted';
+      }
+    }
+
+    function nextInterviewQuestion() {
+      qIndex = qIndex < 8 ? qIndex + 1 : 1;
+      document.getElementById('question-progress').textContent = `Question ${qIndex} of 8`;
+      document.getElementById('current-prompt').textContent = prompts[(qIndex - 1) % prompts.length];
+    }
+  </script>
+
+
+</body></html>

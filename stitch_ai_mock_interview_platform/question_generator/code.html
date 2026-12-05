@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Generator — InterviewLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#780026',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9F1239',
+        'light-on-primary-container': '#FFADB6',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#004231',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C45',
+        'light-on-tertiary-container': '#88D2B5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#F9F9F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F3',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-variant': '#FDDADC',
+        'light-on-surface-variant': '#594143',
+        'light-outline': '#8C7072',
+        'light-outline-variant': '#E0BEC1',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F0F1F1',
+        'light-inverse-primary': '#FFB2BA',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFADB6',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#005C45',
+        'dark-on-tertiary-container': '#88D2B5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-surface-variant': '#594143',
+        'dark-on-surface-variant': '#E0BEC1',
+        'dark-outline': '#A8898C',
+        'dark-outline-variant': '#594143',
+        'dark-inverse-surface': '#E2E2E2',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#B32446',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/50 sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../home-setup/HomeSetup.html" class="inline-flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">InterviewLab</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+          <a href="../home-setup/HomeSetup.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Home &amp; Setup</span>
+          </a>
+          <a href="QuestionGenerator.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Question Bank</span>
+          </a>
+          <a href="../ai-interview/AIInterview.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">AI Interview</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="hidden sm:flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md inline-flex items-center justify-center">ER</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Rostova</span>
+          </div>
+          <a href="../auth-login/SignUpLogin.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Sign out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Title & Active Context -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Question Generator</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Tailored to <span class="text-light-on-surface font-medium">Elena_Rostova_Staff_PM.pdf</span> &amp; <span class="text-light-on-surface font-medium">Staff Product Manager — Stripe</span>
+          </p>
+        </div>
+        <a href="../home-setup/HomeSetup.html" data-component-id="button-outline" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change self-start">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+          <span data-design-text-token="label-lg">Update Resume / JD</span>
+        </a>
+      </section>
+
+      <!-- Configuration Bar: Count (5, 10, 15, 20) & Difficulty Level -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-lg shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row gap-gutter-xl">
+          <!-- Number of Questions -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Number of questions</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Number of questions">
+              <button type="button" data-count="5" onclick="selectCount(5)" class="count-chip px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm tabular-nums transition-colors duration-state-change">5</button>
+              <button type="button" data-count="10" onclick="selectCount(10)" class="count-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums transition-colors duration-state-change hover:bg-light-surface-container-low">10</button>
+              <button type="button" data-count="15" onclick="selectCount(15)" class="count-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums transition-colors duration-state-change hover:bg-light-surface-container-low">15</button>
+              <button type="button" data-count="20" onclick="selectCount(20)" class="count-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums transition-colors duration-state-change hover:bg-light-surface-container-low">20</button>
+            </div>
+          </div>
+
+          <!-- Difficulty Level -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Difficulty level</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Difficulty level">
+              <button type="button" data-diff="Foundational" onclick="selectDifficulty(&#39;Foundational&#39;)" class="diff-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low">Foundational</button>
+              <button type="button" data-diff="Intermediate" onclick="selectDifficulty(&#39;Intermediate&#39;)" class="diff-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low">Intermediate</button>
+              <button type="button" data-diff="Bar-Raiser" onclick="selectDifficulty(&#39;Bar-Raiser&#39;)" class="diff-chip px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors duration-state-change">Bar-Raiser</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="generate-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="renderQuestions()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" id="generate-btn-label">Generate 5 Questions</span>
+        </button>
+      </article>
+
+      <!-- Generated Response Section -->
+      <section aria-labelledby="results-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="results-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Generated Response</h2>
+          <span id="results-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 5 questions · Bar-Raiser</span>
+        </div>
+
+        <div id="questions-list" class="flex flex-col gap-gutter-md">
+          <!-- Populated on load and on click -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let selectedCount = 5;
+    let selectedDifficulty = 'Bar-Raiser';
+
+    const questionBank = [
+      {
+        category: 'System & Reliability Strategy',
+        question: 'Stripe’s Core Payments SLA targets 99.999% availability. Walk through a time you traded feature velocity for reliability—how did you quantify the cost of downtime to executive stakeholders?',
+        framework: 'Anchor on your Q3 ledger migration in your resume. Quantify basis-point drop in failed auths and explain the rollback guardrail you shipped.'
+      },
+      {
+        category: 'Product Architecture',
+        question: 'How would you design a smart payment-routing fallback when a primary regional acquirer experiences elevated latency without introducing double-charge risk?',
+        framework: 'Cover idempotency keys, circuit-breaker thresholds, latency budgets (<120ms p99), and reconciliation telemetry.'
+      },
+      {
+        category: 'Cross-Functional Leadership',
+        question: 'Your resume notes leading 4 platform squads through an API versioning deprecation. How did you handle enterprise merchants who refused to migrate before the cutoff?',
+        framework: 'Detail your tiered migration incentives, shadow-traffic validation, and escalation criteria.'
+      },
+      {
+        category: 'Metrics & Diagnostics',
+        question: 'Authorization rates in LATAM drop 1.8% overnight with no code deploy. What is your 30-minute triage sequence across issuers, network tokens, and fraud rules?',
+        framework: 'Segment by BIN range, card network, 3DS challenge rate, and issuer response codes before touching fraud thresholds.'
+      },
+      {
+        category: 'Executive Alignment',
+        question: 'If engineering proposes a 6-month core rewrite of the settlement pipeline while Sales needs multi-currency payouts in Q2, how do you structure the roadmap?',
+        framework: 'Propose a strangler-fig milestone where Q2 currency support rides on the new abstraction layer.'
+      },
+      {
+        category: 'API Developer Experience',
+        question: 'What makes a payments webhook architecture resilient for merchants running bursty flash-sale traffic?',
+        framework: 'Discuss exponential backoff, dead-letter queues, signature verification, and event ordering guarantees.'
+      },
+      {
+        category: 'Pricing & Monetization',
+        question: 'How would you evaluate bundling network tokenization into the base processing fee versus charging it as an add-on?',
+        framework: 'Model uplift in auth rate vs. margin compression and merchant retention.'
+      },
+      {
+        category: 'Risk & Compliance',
+        question: 'Describe how you partner with Legal and Risk when launching instant payouts in a new regulatory market.',
+        framework: 'Explain reserve modeling, KYC tiering, and fraud-loss-rate guardrails.'
+      },
+      {
+        category: 'Technical Depth',
+        question: 'Explain eventual consistency tradeoffs in a distributed merchant balance ledger.',
+        framework: 'Contrast double-entry immutability with real-time available-balance caching.'
+      },
+      {
+        category: 'Team Scaling',
+        question: 'How do you mentor senior PMs to write sharper product specs when working with principal engineers?',
+        framework: 'Focus on problem framing, non-goals, and explicit failure-mode tables.'
+      }
+    ];
+
+    function selectCount(count) {
+      selectedCount = count;
+      document.querySelectorAll('.count-chip').forEach(btn => {
+        const active = Number(btn.dataset.count) === count;
+        btn.className = active
+          ? 'count-chip px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm tabular-nums transition-colors duration-state-change'
+          : 'count-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-mono text-mono-sm tabular-nums transition-colors duration-state-change hover:bg-light-surface-container-low';
+      });
+      document.getElementById('generate-btn-label').textContent = `Generate ${count} Questions`;
+      renderQuestions();
+    }
+
+    function selectDifficulty(diff) {
+      selectedDifficulty = diff;
+      document.querySelectorAll('.diff-chip').forEach(btn => {
+        const active = btn.dataset.diff === diff;
+        btn.className = active
+          ? 'diff-chip px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors duration-state-change'
+          : 'diff-chip px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low';
+      });
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-list');
+      document.getElementById('results-meta').textContent = `Showing ${selectedCount} questions · ${selectedDifficulty}`;
+      container.innerHTML = '';
+
+      for (let i = 0; i < selectedCount; i++) {
+        const item = questionBank[i % questionBank.length];
+        const num = String(i + 1).padStart(2, '0');
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-elevated');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'elevated');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg p-gutter-lg shadow-[0_8px_24px_-4px_rgba(26,28,28,0.06)] flex flex-col gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">Q${num}</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">${item.category}</span>
+            </div>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">${selectedDifficulty}</span>
+          </div>
+          <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface text-pretty">${item.question}</p>
+          <details class="pt-gutter-xs border-t border-light-outline-variant/40">
+            <summary class="cursor-pointer font-label text-label-md text-light-primary select-none">View suggested answer framework</summary>
+            <p data-design-text-token="body-md" class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant text-pretty">${item.framework}</p>
+          </details>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    renderQuestions();
+  </script>
+
+
+</body></html>
